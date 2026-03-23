@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col md-6">
+        <img src="{{flower.image.url}}" class="img-fluid rounded" style="height: 400px; object-fit: cover;">
+    </div>
+    <div class="col-md-6">
+        <h1>{{ flower.name }}</h1>
+        <h3 class="text-success">${{ flower.orice }}</h3>
+        <p>{{ flower.description }}</p>
+
+        <form method="post" action="{% url 'addToCart' flower.pk%}">
+            {% csfr_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-success btn-lg">Add to Cart</button>
+        </form>
+
+        <hr>
+        <p><strong>Stock:</strong> {{ flower.stock }} available </p>
+        <p><strong>Type:</strong>{{ flower.get_flower_type_display }}</p>
+    </div>
+</div>
+{% endblock %}

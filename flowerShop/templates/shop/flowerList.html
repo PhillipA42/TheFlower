@@ -1,0 +1,41 @@
+{% extends 'base.html' %} {% block content %}
+<div class="row">
+  <div class="col-md-3">
+    <h5>Categories</h5>
+    <ul class="list-group">
+      <li class="list-group-item">
+        <a href="{% url 'flower_list' %}">All</a>
+      </li>
+      {% for cat in categories %}
+      <li class="list-group-item">
+        <a href="{% url 'flower_list_category' cat.id %}">{{ cat.name }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="col-md-9">
+    <h2>Flowers</h2>
+    <div class="row">
+      {% for flower in flowers %}
+      <div class="col-md-4 mb-4">
+        <div class="flower-card">
+          <img src="{{ flower.image.url}}" class="card-img-top" />
+          <div class="card-body">
+            <h6>{{ flower.name }}</h6>
+            <p class="fw-bold text-success">${{ flower.price }}</p>
+            <a
+              href="{{flower.get_absolute_url}}"
+              class="btn btn-outline-primary"
+              >View Details</a
+            >
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p>No flowers available in this category.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

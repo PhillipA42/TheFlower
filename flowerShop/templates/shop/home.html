@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero text-center text-white">
+    <h1 class="display-4 fw-bold">Welcome to Flower Shop</h1>
+    <p class="lead">Fresh flowers delivered to your door</p>
+    <a href="{% url 'flower_list'%}" class="btn btn-light btn-lg">Shop Now</a>
+</div>
+
+<div class="row mt-5">
+    {% for flower in featuredFLowers %}
+    <div class="col-md-4 mb-4">
+        <div class="card flower-card h-100">
+            <img src="{{flower.image.url}}" class="card-img-top" style="height: 250px; object-fit: cover;">
+            <div class="card-body">
+                <h5 class="card-title">{{ flower.name }}</h5>
+                <p class="card-text">${{ flower.price }}</p>
+                <a href="{{flower.get_absolute_url}}" class="btn btn-primary">View</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
